@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>扫文站 · 因热爱相遇，许不爱自由</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script src="js/taxonomy.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+<script>
+  async function boot(){
+    try{
+      if(window.SWStore && window.SWStore.Backend){
+        await window.SWStore.Backend.detect();
+        if(window.BACKEND) await window.SWStore.Backend.bootSync();
+      }
+    }catch(e){ console.warn('boot 后端步骤失败，已降级本地模式', e); }
+    router();
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded', boot);
+  } else { boot(); }
+</script>
+</body>
+</html>
